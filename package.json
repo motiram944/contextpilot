@@ -1,0 +1,46 @@
+{
+  "name": "contextpilot",
+  "version": "0.1.0",
+  "description": "Adaptive per-prompt project-context routing plugin for Claude Code",
+  "type": "module",
+  "main": "dist/src/cli/main.js",
+  "types": "dist/src/cli/main.d.ts",
+  "bin": {
+    "contextpilot": "dist/src/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'); fs.mkdirSync('dist/src/storage', {recursive:true}); fs.copyFileSync('src/storage/schema.sql', 'dist/src/storage/schema.sql')\"",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "bench": "node dist/evals/runner.js",
+    "doctor": "node dist/src/cli/main.js doctor",
+    "index": "node dist/src/cli/main.js index",
+    "status": "node dist/src/cli/main.js status"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "plugin",
+    "context-routing",
+    "ast",
+    "sqlite",
+    "developer-tools"
+  ],
+  "author": "ContextPilot Team",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.13.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

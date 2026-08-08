@@ -1,0 +1,152 @@
+[
+  {
+    "id": "task-01-entities-token",
+    "prompt": "Fix token extraction and path regex in EntityExtractor and intent classifier",
+    "expectedFiles": ["src/intent/entities.ts", "src/intent/classifier.ts"]
+  },
+  {
+    "id": "task-02-db-migration",
+    "prompt": "Add foreign key cascade and index on feedback_events in SQLite schema and database manager",
+    "expectedFiles": ["src/storage/schema.sql", "src/storage/database.ts"]
+  },
+  {
+    "id": "task-03-parser-ast",
+    "prompt": "Extend TypeScriptJavaScriptParser to support enum declarations and symbol extractor",
+    "expectedFiles": ["src/indexer/parser.ts", "src/indexer/symbol-extractor.ts"]
+  },
+  {
+    "id": "task-04-intent-classifier",
+    "prompt": "Add refactor and explain intent actions in IntentClassifier and EntityExtractor",
+    "expectedFiles": ["src/intent/classifier.ts", "src/intent/entities.ts"]
+  },
+  {
+    "id": "task-05-budget-manager",
+    "prompt": "Enforce maxContextTokens threshold and structural outline in BudgetManager and formatter",
+    "expectedFiles": ["src/budget/budget-manager.ts", "src/context/formatter.ts"]
+  },
+  {
+    "id": "task-06-graph-traversal",
+    "prompt": "Implement bounded BFS traversal with decay score in BoundedTraversal and DependencyGraph",
+    "expectedFiles": ["src/graph/traversal.ts", "src/graph/graph.ts"]
+  },
+  {
+    "id": "task-07-ranker-weights",
+    "prompt": "Update deterministic ranking weights and sizePenalty in RelevanceCalculator and DeterministicRanker",
+    "expectedFiles": ["src/retrieval/relevance.ts", "src/retrieval/ranker.ts", "src/config/config.ts"]
+  },
+  {
+    "id": "task-08-hook-fail-open",
+    "prompt": "Ensure UserPromptSubmit hook and session start hook fail open with exit code 0 on error",
+    "expectedFiles": ["src/hooks/user-prompt-submit.ts", "src/hooks/session-start.ts"]
+  },
+  {
+    "id": "task-09-cli-doctor",
+    "prompt": "Add diagnostic check for SQLite engine and Node version in doctor CLI command in main.ts",
+    "expectedFiles": ["src/cli/main.ts"]
+  },
+  {
+    "id": "task-10-monorepo-scan",
+    "prompt": "Detect pnpm-workspace.yaml and turbo.json in FileScanner monorepo detector",
+    "expectedFiles": ["src/indexer/file-scanner.ts"]
+  },
+  {
+    "id": "task-11-dependency-builder",
+    "prompt": "Resolve path alias imports with @/ prefix to canonical file IDs in DependencyBuilder and DatabaseManager",
+    "expectedFiles": ["src/indexer/dependency-builder.ts", "src/storage/database.ts"]
+  },
+  {
+    "id": "task-12-test-extractor",
+    "prompt": "Link unit test files to their source implementations in SymbolExtractor and DependencyBuilder",
+    "expectedFiles": ["src/indexer/symbol-extractor.ts", "src/indexer/dependency-builder.ts"]
+  },
+  {
+    "id": "task-13-packet-builder",
+    "prompt": "Measure packet generation latency and calculate confidence in ContextPacketBuilder and formatter",
+    "expectedFiles": ["src/context/packet-builder.ts", "src/context/formatter.ts"]
+  },
+  {
+    "id": "task-14-feedback-collector",
+    "prompt": "Record predicted vs actual files accessed in FeedbackCollector and evaluate metrics in FeedbackEvaluator",
+    "expectedFiles": ["src/feedback/collector.ts", "src/feedback/evaluator.ts"]
+  },
+  {
+    "id": "task-15-security-filter",
+    "prompt": "Ensure .env files and private keys are excluded from file scanning in FileScanner and config",
+    "expectedFiles": ["src/indexer/file-scanner.ts", "src/config/config.ts"]
+  },
+  {
+    "id": "task-16-candidate-generator",
+    "prompt": "Aggregate candidates from 8 sources including Git activity and rules in CandidateGenerator",
+    "expectedFiles": ["src/retrieval/candidate-generator.ts", "src/storage/database.ts"]
+  },
+  {
+    "id": "task-17-db-recovery",
+    "prompt": "Handle corrupted SQLite database by backing up and recreating schema safely in DatabaseManager",
+    "expectedFiles": ["src/storage/database.ts"]
+  },
+  {
+    "id": "task-18-plugin-manifest",
+    "prompt": "Register UserPromptSubmit and SessionStart hooks in .claude-plugin/plugin.json and hooks.json",
+    "expectedFiles": [".claude-plugin/plugin.json", "hooks/hooks.json"]
+  },
+  {
+    "id": "task-19-skill-routing",
+    "prompt": "Document XML envelope format and Claude guidelines in context-routing SKILL.md",
+    "expectedFiles": ["skills/context-routing/SKILL.md"]
+  },
+  {
+    "id": "task-20-incremental-index",
+    "prompt": "Compare file hashes and skip unmodified files in runIndex in Indexer and FileScanner",
+    "expectedFiles": ["src/indexer/indexer.ts", "src/indexer/file-scanner.ts"]
+  },
+  {
+    "id": "task-21-git-activity-log",
+    "prompt": "Extract author and commit timestamp from git log in indexGitActivity in Indexer and DatabaseManager",
+    "expectedFiles": ["src/indexer/indexer.ts", "src/storage/database.ts"]
+  },
+  {
+    "id": "task-22-vitest-config",
+    "prompt": "Configure test timeout and v8 coverage in vitest.config.ts",
+    "expectedFiles": ["vitest.config.ts"]
+  },
+  {
+    "id": "task-23-slash-explain",
+    "prompt": "Implement /contextpilot:explain slash command in commands/explain.md and main.ts",
+    "expectedFiles": ["commands/explain.md", "src/cli/main.ts"]
+  },
+  {
+    "id": "task-24-structural-summary",
+    "prompt": "Extract exported symbol outline when file exceeds token limit in SymbolExtractor and BudgetManager",
+    "expectedFiles": ["src/indexer/symbol-extractor.ts", "src/budget/budget-manager.ts"]
+  },
+  {
+    "id": "task-25-entity-keywords",
+    "prompt": "Filter stop words and extract domain keywords in EntityExtractor",
+    "expectedFiles": ["src/intent/entities.ts"]
+  },
+  {
+    "id": "task-26-database-wal",
+    "prompt": "Enable WAL mode and foreign keys in SQLite database initialization in DatabaseManager and schema.sql",
+    "expectedFiles": ["src/storage/database.ts", "src/storage/schema.sql"]
+  },
+  {
+    "id": "task-27-evals-benchmark-runner",
+    "prompt": "Calculate Precision@K, Recall@K, and context reduction in runner.ts and metrics.ts",
+    "expectedFiles": ["evals/runner.ts", "evals/metrics.ts"]
+  },
+  {
+    "id": "task-28-context-pilot-mjs",
+    "prompt": "Implement launcher routing in scripts/contextpilot.mjs with fail-open fallback",
+    "expectedFiles": ["scripts/contextpilot.mjs"]
+  },
+  {
+    "id": "task-29-custom-config-loader",
+    "prompt": "Load project .contextpilotrc.json and merge custom ranking weights in config.ts",
+    "expectedFiles": ["src/config/config.ts"]
+  },
+  {
+    "id": "task-30-cli-status-metrics",
+    "prompt": "Display indexed symbols, dependency edges, and routing hit rate in status command in main.ts and database",
+    "expectedFiles": ["src/cli/main.ts", "src/storage/database.ts"]
+  }
+]
