@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { loadConfig } from "../config/config.js";
 import { ContextPacketBuilder } from "../context/packet-builder.js";
 import { FeedbackCollector } from "../feedback/collector.js";
@@ -78,7 +78,7 @@ export async function handleUserPromptSubmit(): Promise<void> {
 
     // 3. Load Config & SQLite Database
     const config = loadConfig(projectRoot);
-    const db = new DatabaseManager(config.databaseDir);
+    const db = new DatabaseManager(join(projectRoot, config.databaseDir));
 
     if (!db.isAvailable()) {
       // Fail open

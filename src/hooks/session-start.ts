@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { loadConfig } from "../config/config.js";
 import { Indexer } from "../indexer/indexer.js";
 import { DatabaseManager } from "../storage/database.js";
@@ -26,7 +26,7 @@ export async function handleSessionStart(): Promise<void> {
     );
 
     const config = loadConfig(projectRoot);
-    const db = new DatabaseManager(config.databaseDir);
+    const db = new DatabaseManager(join(projectRoot, config.databaseDir));
 
     if (db.isAvailable()) {
       const stats = db.getStats();
