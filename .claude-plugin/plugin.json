@@ -8,17 +8,5 @@
   },
   "repository": "https://github.com/motiram944/contextpilot.git",
   "homepage": "https://github.com/motiram944/contextpilot",
-  "license": "MIT",
-  "hooks": {
-    "UserPromptSubmit": "./scripts/contextpilot.mjs hook user-prompt-submit",
-    "SessionStart": "./scripts/contextpilot.mjs hook session-start"
-  },
-  "commands": {
-    "contextpilot": "./commands/contextpilot.md",
-    "contextpilot:explain": "./commands/explain.md",
-    "contextpilot:index": "./commands/index.md"
-  },
-  "skills": [
-    "./skills/context-routing"
-  ]
+  "license": "MIT"
 }
