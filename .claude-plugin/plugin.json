@@ -3,8 +3,12 @@
   "version": "0.1.0",
   "description": "Adaptive per-prompt project-context routing plugin for Claude Code",
   "author": {
-    "name": "ContextPilot Team"
+    "name": "Motiram Shinde",
+    "url": "https://github.com/motiram944/contextpilot"
   },
+  "repository": "https://github.com/motiram944/contextpilot.git",
+  "homepage": "https://github.com/motiram944/contextpilot",
+  "license": "MIT",
   "hooks": {
     "UserPromptSubmit": "./scripts/contextpilot.mjs hook user-prompt-submit",
     "SessionStart": "./scripts/contextpilot.mjs hook session-start"
