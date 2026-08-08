@@ -414,12 +414,47 @@ export class DatabaseManager {
 
   public findFilesByPathPatterns(patterns: string[]): FileRecord[] {
     if (!this.db || patterns.length === 0) return [];
-    const conditions = patterns.map(() => "relative_path LIKE ?").join(" OR ");
-    const params = patterns.map((p) => `%${p}%`);
-    const stmt = this.db.prepare(`
-      SELECT * FROM files WHERE ${conditions} LIMIT 25
-    `);
-    return stmt.all(...params) as FileRecord[];
+    const results: FileRecord[] = [];
+    for (const pattern of patterns) {
+      const clean = pattern.replace(/\\/g, "/");
+      const stmt = this.db.prepare(`
+        SELECT * FROM files 
+        WHERE relative_path LIKE @pattern OR relative_path LIKE @prefixPattern
+        LIMIT 10;
+      `);
+      const matched = stmt.all({
+        pattern: `%${clean}%`,
+        prefixPattern: `%/${clean}%`,
+      }) as FileRecord[];
+      results.push(...matched);
+    }
+    return results;
+  }
+
+  public findFilesByKeywordsOrDomains(keywords: string[], domains: string[]): FileRecord[] {
+    if (!this.db || (keywords.length === 0 && domains.length === 0)) return [];
+    const conditions: string[] = [];
+    const params: Record<string, string> = {};
+
+    let i = 0;
+    for (const kw of keywords) {
+      if (kw.length > 2) {
+        conditions.push(`relative_path LIKE @kw${i} OR ast_summary LIKE @kw${i}`);
+        params[`kw${i}`] = `%${kw}%`;
+        i++;
+      }
+    }
+    for (const dom of domains) {
+      if (dom.length > 2) {
+        conditions.push(`relative_path LIKE @dom${i} OR ast_summary LIKE @dom${i}`);
+        params[`dom${i}`] = `%${dom}%`;
+        i++;
+      }
+    }
+
+    if (conditions.length === 0) return [];
+    const sql = `SELECT * FROM files WHERE ${conditions.join(" OR ")} LIMIT 20;`;
+    return this.db.prepare(sql).all(params) as FileRecord[];
   }
 
   public getDirectDependencies(fileId: number): Array<{ file: FileRecord; edge_type: string; weight: number }> {

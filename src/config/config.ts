@@ -63,7 +63,7 @@ export const DEFAULT_CONFIG: ContextPilotConfig = {
   maxContextTokens: 4000,
   maxFiles: 8,
   maxDependencyDepth: 2,
-  minRelevanceScore: 0.55,
+  minRelevanceScore: 0.35,
   weights: DEFAULT_WEIGHTS,
   telemetry: false,
   ignorePatterns: DEFAULT_IGNORE_PATTERNS,

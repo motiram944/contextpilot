@@ -81,14 +81,12 @@ export class CandidateGenerator {
       }
     }
 
-    // 3. Keyword / Path Substring Matches
-    if (intent.keywords.length > 0) {
-      const keywordFiles = this.db.findFilesByPathPatterns(intent.keywords.slice(0, 5));
-      for (const f of keywordFiles) {
-        addCandidate(f, "keyword");
-        if (f.id && seedFileIds.length < 5 && !seedFileIds.includes(f.id)) {
-          seedFileIds.push(f.id);
-        }
+    // 3. Keyword / Domain Matches across path and ast_summary
+    const domainFiles = this.db.findFilesByKeywordsOrDomains(intent.keywords, intent.domains);
+    for (const f of domainFiles) {
+      addCandidate(f, "keyword");
+      if (f.id && seedFileIds.length < 8 && !seedFileIds.includes(f.id)) {
+        seedFileIds.push(f.id);
       }
     }
 
